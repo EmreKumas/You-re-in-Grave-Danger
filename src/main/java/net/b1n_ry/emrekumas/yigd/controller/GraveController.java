@@ -24,6 +24,7 @@ public class GraveController {
         gravePlaced = tryPlacingGraveBlock(deathInfo, positions, false);
 
         if (!gravePlaced) {
+            positions = PositionHelper.iterateOutwards(position, 5, 5, 5);
             tryPlacingGraveBlock(deathInfo, positions, true);
         }
     }
