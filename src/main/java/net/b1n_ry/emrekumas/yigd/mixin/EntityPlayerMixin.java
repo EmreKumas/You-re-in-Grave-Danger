@@ -38,7 +38,7 @@ public class EntityPlayerMixin {
                 Arrays.copyOf(armorInventory, armorInventory.length),
                 position,
                 player,
-                MinecraftServer.getServer().getEntityWorld()
+                MinecraftServer.getServer().worldServerForDimension(player.dimension)
         );
 
         SingletonController.getGraveControllerInstance().generateGrave(deathInfo);
