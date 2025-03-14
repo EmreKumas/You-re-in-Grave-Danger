@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.b1n_ry.emrekumas.yigd.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EntityLivingBaseMixin",
+    "EntityPlayerMixin",
+    "EntityPlayerMpMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

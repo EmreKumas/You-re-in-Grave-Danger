@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "yigd",
+  "version": "${version}",
+  "name": "You're in Grave Danger",
+  "description": "This is an unofficial port of You're in Grave Danger mod to legacy fabric!",
+  "authors": [
+    "B1n-ry",
+    "Emre Kumaş"
+  ],
+  "contact": {
+    "homepage": "https://legacyfabric.net/",
+    "sources": "https://github.com/Legacy-Fabric/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/yigd/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.b1n_ry.emrekumas.yigd.YigdMod"
+    ],
+    "btw:addon": [
+      "net.b1n_ry.emrekumas.yigd.addon.YigdAddon"
+    ]
+  },
+  "custom": {
+    "btw:addon_prefix": "EX"
+  },
+  "mixins": [
+    "yigd.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.19",
+    "minecraft": "1.6.4"
+  }
+}
