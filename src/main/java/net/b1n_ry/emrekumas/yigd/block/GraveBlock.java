@@ -1,6 +1,7 @@
 package net.b1n_ry.emrekumas.yigd.block;
 
 import btw.util.MiscUtils;
+import net.b1n_ry.emrekumas.yigd.controller.GraveController;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.b1n_ry.emrekumas.yigd.model.ModConstant;
@@ -38,6 +39,23 @@ public class GraveBlock extends BlockContainer {
     @Override
     public TileEntity createNewTileEntity(World world) {
         return new GraveTileEntity();
+    }
+
+    @Override
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int iFacing, float fXClick, float fYClick, float fZClick) {
+        if (world.isRemote) return false;
+
+        TileEntity blockTileEntity = world.getBlockTileEntity(x, y, z);
+
+        if (blockTileEntity instanceof GraveTileEntity graveTileEntity) {
+            GraveController.retrieveItems(player, graveTileEntity);
+            world.removeBlockTileEntity(x, y, z);
+            world.setBlockToAir(x, y, z);
+
+            return true;
+        }
+
+        return false;
     }
 
     @Override

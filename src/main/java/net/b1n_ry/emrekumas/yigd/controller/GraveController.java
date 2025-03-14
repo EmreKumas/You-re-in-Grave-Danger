@@ -10,6 +10,9 @@ import net.b1n_ry.emrekumas.yigd.model.Position;
 import net.b1n_ry.emrekumas.yigd.model.WorldBorder;
 import net.minecraft.src.*;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 import static net.b1n_ry.emrekumas.yigd.model.ModConstant.*;
 
 public class GraveController {
@@ -106,5 +109,58 @@ public class GraveController {
         te.setArmorInventory(deathInfo.armorInventory());
         te.setGraveOwner(deathInfo.player().getEntityName());
         te.setExperienceTotal(deathInfo.player().experienceTotal);
+    }
+
+    public static void retrieveItems(EntityPlayer player, GraveTileEntity graveTileEntity) {
+        Queue<ItemStack> extraItems = new LinkedList<>();
+        Queue<Integer> extraSlots = new LinkedList<>();
+
+        ItemStack[] mainInventory = player.inventory.mainInventory;
+        ItemStack[] graveMainInventory = graveTileEntity.getMainInventory();
+
+        ItemStack[] armorInventory = player.inventory.armorInventory;
+        ItemStack[] graveArmorInventory = graveTileEntity.getArmorInventory();
+
+        moveGraveItemToPlayer(mainInventory, graveMainInventory, extraItems, true, extraSlots);
+        moveGraveItemToPlayer(armorInventory, graveArmorInventory, extraItems, false, extraSlots);
+
+        dealExtraItems(player, extraItems, extraSlots, mainInventory);
+
+        player.addExperience(graveTileEntity.getExperienceTotal());
+        player.onUpdate();
+    }
+
+    private static void moveGraveItemToPlayer(ItemStack[] inventory, ItemStack[] graveInventory, Queue<ItemStack> extraItems, boolean addToSlot, Queue<Integer> extraSlots) {
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i] == null && graveInventory[i] == null && addToSlot) {
+                extraSlots.offer(i);
+                continue;
+            }
+
+            if (graveInventory[i] == null) continue;
+            if (inventory[i] != null) {
+                extraItems.offer(inventory[i]);
+            }
+
+            inventory[i] = graveInventory[i];
+        }
+    }
+
+    private static void dealExtraItems(EntityPlayer player, Queue<ItemStack> extraItems, Queue<Integer> extraSlots, ItemStack[] mainInventory) {
+        while (!extraItems.isEmpty()) {
+            ItemStack itemStack = extraItems.peek();
+
+            if (!extraSlots.isEmpty()) {
+                Integer slot = extraSlots.poll();
+                mainInventory[slot] = itemStack;
+                extraItems.poll();
+            } else {
+                break;
+            }
+        }
+
+        if (!extraItems.isEmpty()) {
+            player.dropPlayerItem(extraItems.poll());
+        }
     }
 }
