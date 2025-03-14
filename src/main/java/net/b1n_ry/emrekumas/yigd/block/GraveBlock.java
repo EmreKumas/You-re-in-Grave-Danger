@@ -22,7 +22,6 @@ public class GraveBlock extends BlockContainer {
         this.setUnlocalizedName("grave");
         this.disableStats();
         this.setTextureName(ModConstant.MOD_ID + ":grave");
-        this.setCreativeTab(CreativeTabs.tabBlock);
         addToItemList();
     }
 
@@ -48,7 +47,10 @@ public class GraveBlock extends BlockContainer {
         TileEntity blockTileEntity = world.getBlockTileEntity(x, y, z);
 
         if (blockTileEntity instanceof GraveTileEntity graveTileEntity) {
-            GraveController.retrieveItems(player, graveTileEntity);
+            if (graveTileEntity.getMainInventory() != null) {
+                GraveController.retrieveItems(player, graveTileEntity);
+            }
+
             world.removeBlockTileEntity(x, y, z);
             world.setBlockToAir(x, y, z);
 
