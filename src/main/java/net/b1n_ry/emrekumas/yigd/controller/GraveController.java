@@ -160,7 +160,7 @@ public class GraveController {
             }
         }
 
-        if (!extraItems.isEmpty()) {
+        while (!extraItems.isEmpty()) {
             player.dropPlayerItem(extraItems.poll());
         }
     }
