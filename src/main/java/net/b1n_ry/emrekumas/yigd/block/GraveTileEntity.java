@@ -13,7 +13,7 @@ public class GraveTileEntity extends TileEntity {
     private ItemStack[] mainInventory;
     private ItemStack[] armorInventory;
     private String graveOwner;
-    private int experienceTotal;
+    public int experienceLevel;
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
@@ -25,7 +25,7 @@ public class GraveTileEntity extends TileEntity {
         tag.setTag(MAIN_INVENTORY.nbtValue, mainInventory);
         tag.setTag(ARMOR_INVENTORY.nbtValue, armorInventory);
         tag.setString(OWNER.nbtValue, graveOwner);
-        tag.setInteger(EXPERIENCE.nbtValue, experienceTotal);
+        tag.setInteger(EXPERIENCE_LEVEL.nbtValue, experienceLevel);
     }
 
     private static NBTTagList createTagList(ItemStack[] inventory) {
@@ -63,8 +63,8 @@ public class GraveTileEntity extends TileEntity {
             this.graveOwner = tag.getString(OWNER.nbtValue);
         }
 
-        if (tag.hasKey(EXPERIENCE.nbtValue)) {
-            this.experienceTotal = tag.getInteger(EXPERIENCE.nbtValue);
+        if (tag.hasKey(EXPERIENCE_LEVEL.nbtValue)) {
+            this.experienceLevel = tag.getInteger(EXPERIENCE_LEVEL.nbtValue);
         }
     }
 
@@ -107,11 +107,11 @@ public class GraveTileEntity extends TileEntity {
         this.graveOwner = graveOwner;
     }
 
-    public int getExperienceTotal() {
-        return experienceTotal;
+    public int getExperienceLevel() {
+        return experienceLevel;
     }
 
-    public void setExperienceTotal(int experienceTotal) {
-        this.experienceTotal = experienceTotal;
+    public void setExperienceLevel(int experienceLevel) {
+        this.experienceLevel = experienceLevel;
     }
 }

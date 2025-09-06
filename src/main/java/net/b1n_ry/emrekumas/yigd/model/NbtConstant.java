@@ -4,7 +4,7 @@ public enum NbtConstant {
     MAIN_INVENTORY("MainInventory"),
     ARMOR_INVENTORY("ArmorInventory"),
     OWNER("Owner"),
-    EXPERIENCE("Experience"),
+    EXPERIENCE_LEVEL("ExperienceLevel"),
     SLOT("Slot"),
     ;
 

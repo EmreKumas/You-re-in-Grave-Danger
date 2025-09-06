@@ -109,7 +109,7 @@ public class GraveController {
         te.setMainInventory(deathInfo.mainInventory());
         te.setArmorInventory(deathInfo.armorInventory());
         te.setGraveOwner(deathInfo.player().getEntityName());
-        te.setExperienceTotal(deathInfo.player().experienceTotal);
+        te.setExperienceLevel(deathInfo.player().experienceLevel);
     }
 
     public static void retrieveItems(EntityPlayer player, GraveTileEntity graveTileEntity) {
@@ -127,7 +127,7 @@ public class GraveController {
 
         dealExtraItems(player, extraItems, extraSlots, mainInventory);
 
-        player.addExperience(graveTileEntity.getExperienceTotal());
+        player.addExperienceLevel(graveTileEntity.getExperienceLevel());
         player.onUpdate();
     }
 
