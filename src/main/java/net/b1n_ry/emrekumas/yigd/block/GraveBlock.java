@@ -1,6 +1,6 @@
 package net.b1n_ry.emrekumas.yigd.block;
 
-import btw.util.MiscUtils;
+import api.util.MiscUtils;
 import net.b1n_ry.emrekumas.yigd.controller.GraveController;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

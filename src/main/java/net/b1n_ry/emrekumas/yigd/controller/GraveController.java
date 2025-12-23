@@ -1,6 +1,6 @@
 package net.b1n_ry.emrekumas.yigd.controller;
 
-import btw.util.MiscUtils;
+import api.util.MiscUtils;
 import net.b1n_ry.emrekumas.yigd.block.GraveBlock;
 import net.b1n_ry.emrekumas.yigd.block.GraveTileEntity;
 import net.b1n_ry.emrekumas.yigd.helper.PositionHelper;
