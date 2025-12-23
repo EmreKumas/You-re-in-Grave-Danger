@@ -1,6 +1,6 @@
 package net.b1n_ry.emrekumas.yigd.addon;
 
-import btw.BTWAddon;
+import api.BTWAddon;
 import net.b1n_ry.emrekumas.yigd.block.GraveBlock;
 import net.b1n_ry.emrekumas.yigd.block.GraveTileEntity;
 import net.b1n_ry.emrekumas.yigd.block.GraveTileEntityRenderer;
